@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gateway:
+    name: Gateway (Python, Mosquitto)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Mosquitto installieren
+        run: sudo apt-get update && sudo apt-get install -y mosquitto
+      - name: Python-Pakete installieren
+        run: pip install -r gateway/requirements.txt
+      - name: Syntax pruefen
+        run: python -m py_compile gateway/rollo_mqtt_gateway.py
+      - name: Gateway-Tests
+        run: sh gateway/tests/run_all.sh
+
+  iobroker:
+    name: ioBroker-Skript (Node.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Skript-Tests
+        run: node iobroker/tests/test.js
+
+  firmware-host:
+    name: RC-Switch-Anpassung und Sendelogik (C++)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Host-Test
+        run: make -C firmware/tests/host

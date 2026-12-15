@@ -1,0 +1,57 @@
+# Beispiel-Konfiguration fuer das Rollo-MQTT-Gateway (Vorlage: kopieren nach /etc/rollo-gateway.conf).
+# Wird vom systemd-Dienst per EnvironmentFile gelesen (siehe rollo-mqtt-gateway.service).
+# Zum manuellen Test:  python3 rollo_mqtt_gateway.py --config /etc/rollo-gateway.conf
+#
+# Installation:
+#   sudo cp rollo-gateway.conf /etc/rollo-gateway.conf
+#   sudo chmod 600 /etc/rollo-gateway.conf        # enthaelt das MQTT-Passwort
+#
+# Format: SCHLUESSEL=WERT, je Zeile eine Einstellung. Kommentare nur in eigenen Zeilen
+# (mit #), NICHT hinter einem Wert. Werte mit Leerzeichen duerfen in "..." stehen.
+# Zeilen mit # davor sind nicht aktiv; dann gilt der in Klammern genannte Standardwert.
+
+# --- Programm --------------------------------------------------------------
+# Pfad zum Script (wird vom systemd-Dienst gestartet)
+ROLLO_SCRIPT=/home/pi/rollo_mqtt_gateway.py
+
+# --- Nano / serielle Schnittstelle -----------------------------------------
+# Besser ein fester Name aus "ls /dev/serial/by-id/" als /dev/ttyUSB0
+ROLLO_SERIAL_PORT=/dev/ttyUSB0
+#ROLLO_BAUD=115200
+#ROLLO_STARTUP_DELAY=2.5
+#ROLLO_REPLY_TIMEOUT=4.0
+
+# --- MQTT-Broker -----------------------------------------------------------
+MQTT_HOST=192.168.1.10
+#MQTT_PORT=1883
+#MQTT_USER=rollo
+#MQTT_PASSWORD=geheim
+#MQTT_CLIENT_ID=rollo-gateway
+#ROLLO_BASE_TOPIC=rollo
+
+# --- Handsender und Kanaele --------------------------------------------------
+# ID des eigenen Handsenders; Signale anderer IDs landen nur auf <basis>/foreign
+ROLLO_REMOTE_ID=1234567
+# Kanaele fuer Home Assistant als NR=NAME, durch ; getrennt (Kanal 0 = alle Rollos)
+ROLLO_CHANNELS="0=Alle Rollos;1=Rollo 1;2=Rollo 2"
+# Einzelkanaele, die Kanal 0 mitbekommen und deren Position berechnet wird (leer = aus)
+#ROLLO_GROUP_CHANNELS=1,2
+# Home-Assistant-Autodiscovery (true/false)
+#ROLLO_HA_DISCOVERY=true
+
+# --- Positionsberechnung -----------------------------------------------------
+# Laufzeiten in Sekunden, mit Stoppuhr messen: gemeinsam (28) oder je Kanal (1=28,2=31)
+# up = von ganz zu bis ganz auf (0 % -> 100 %), down = von ganz auf bis ganz zu
+ROLLO_RUNTIME_UP=1=30,2=30
+ROLLO_RUNTIME_DOWN=1=28,2=28
+# Stop-Befehl so viele Sekunden frueher senden. Faehrt das Rollo bei Zielpositionen zu weit: erhoehen;
+# stoppt es zu frueh: verringern (auch negativ moeglich)
+#ROLLO_STOP_LEAD=0.03
+# Mindestabstand der Positionsmeldungen waehrend der Fahrt (Sekunden)
+#ROLLO_POSITION_INTERVAL=1.0
+# Ziel gilt als erreicht bei Abweichung bis zu dieser Prozentzahl
+#ROLLO_POSITION_TOLERANCE=1.0
+
+# --- Sonstiges -------------------------------------------------------------
+# Alle Zeilen des Nano im Journal protokollieren (true/false)
+#ROLLO_VERBOSE=false
