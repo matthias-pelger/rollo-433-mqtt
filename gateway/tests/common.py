@@ -9,7 +9,6 @@ import pty
 import socket
 import subprocess
 import sys
-import tempfile
 import threading
 import time
 
@@ -27,26 +26,27 @@ def free_port():
 
 
 class Broker:
-    """Mosquitto auf einem freien Port, ohne Anmeldung, ohne Speicherung auf der Platte."""
+    """Mosquitto auf einem freien Port, ohne Anmeldung, ohne Speicherung auf der Platte.
+
+    Bewusst ohne Konfigurationsdatei: Mosquitto 2.x lauscht dann nur lokal und erlaubt anonyme Clients,
+    und der Start haengt nicht davon ab, ob der Broker eine Datei in /tmp lesen darf."""
 
     def __init__(self):
         self.port = free_port()
-        self.conf = tempfile.NamedTemporaryFile("w", suffix=".conf", delete=False)
-        self.conf.write(f"listener {self.port} 127.0.0.1\nallow_anonymous true\npersistence false\n")
-        self.conf.close()
-        self.proc = subprocess.Popen(["mosquitto", "-c", self.conf.name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.proc = subprocess.Popen(["mosquitto", "-p", str(self.port)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         for _ in range(50):
             try:
                 socket.create_connection(("127.0.0.1", self.port), timeout=0.2).close()
                 return
             except OSError:
                 time.sleep(0.1)
-        raise RuntimeError("Mosquitto startet nicht")
+        self.proc.terminate()
+        output = self.proc.communicate(timeout=5)[1].decode("utf-8", "replace").strip()
+        raise RuntimeError(f"Mosquitto startet nicht (Exit-Code {self.proc.returncode}): {output}")
 
     def stop(self):
         self.proc.terminate()
-        self.proc.wait(timeout=5)
-        os.unlink(self.conf.name)
+        self.proc.communicate(timeout=5)
 
 
 class FakeNano:
