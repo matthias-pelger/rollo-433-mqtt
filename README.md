@@ -1,12 +1,16 @@
 # Rollo 433 MQTT
 
+<!-- i18n:languages:begin -->
+**Deutsch** · [English](README.en.md)
+<!-- i18n:languages:end -->
+
 **Funk-Rohrmotoren (433,92 MHz) per MQTT steuern: mit Positionsberechnung, Zielposition in Prozent und Erfassung des Handsenders.**
 
-[![Tests](https://github.com/matthias-pelger/rollo-433-mqtt/actions/workflows/tests.yml/badge.svg)](https://github.com/matthias-pelger/rollo-433-mqtt/actions/workflows/tests.yml)
+[![Tests](https://github.com/DEIN-NAME/rollo-433-mqtt/actions/workflows/tests.yml/badge.svg)](https://github.com/DEIN-NAME/rollo-433-mqtt/actions/workflows/tests.yml)
 
 Ein Arduino Nano mit CC1101-Funkmodul spricht das Funkprotokoll eines vorhandenen Handsenders. Ein Gateway auf dem Raspberry Pi verbindet ihn per USB mit dem MQTT-Broker. So lassen sich die Rollläden aus ioBroker, Home Assistant oder jeder anderen MQTT-Software steuern, und Tastendrücke am Handsender werden ebenfalls erfasst.
 
-![Systemübersicht](docs/images/architektur.svg)
+![Systemübersicht](docs/images/architecture.de.svg)
 
 ## Funktionen
 
@@ -16,7 +20,8 @@ Ein Arduino Nano mit CC1101-Funkmodul spricht das Funkprotokoll eines vorhandene
 - **Handsender wird mitgehört:** Tastendrücke erscheinen per MQTT, die Fahrten werden in die Position eingerechnet.
 - **Kanalgruppe:** Ein Befehl auf Kanal 0 wird immer auch für die Einzelkanäle gemeldet.
 - **ioBroker-Skript** und **Home-Assistant-Discovery**.
-- **Dokumentiertes Funkprotokoll**, [Zeichnungen der Schaltung](docs/hardware.md) und Tests, die ohne Hardware laufen.
+- **Dokumentiertes Funkprotokoll**, [Zeichnungen der Schaltung](docs/de/hardware.md) und Tests, die ohne Hardware laufen.
+- **Mehrsprachig:** Meldungen, Logs, Sketches, Zeichnungen und Dokumentation gibt es auf Deutsch und Englisch; weitere Sprachen lassen sich ergänzen ([TRANSLATING.md](docs/de/TRANSLATING.md)).
 
 ## Hardware
 
@@ -25,19 +30,19 @@ Ein Arduino Nano mit CC1101-Funkmodul spricht das Funkprotokoll eines vorhandene
 - Pegelwandler (TXS0108E o. ä.) **oder** 4 × 1 kΩ + 4 × 2 kΩ als Spannungsteiler
 - Raspberry Pi und MQTT-Broker (z. B. Mosquitto oder der MQTT-Adapter von ioBroker)
 
-Verdrahtung, Pinbelegung und Stromversorgung: [docs/hardware.md](docs/hardware.md).
+Verdrahtung, Pinbelegung und Stromversorgung: [docs/de/hardware.md](docs/de/hardware.md).
 
-![Verdrahtung mit Pegelwandler](docs/images/verdrahtung-pegelwandler.svg)
+![Verdrahtung mit Pegelwandler](docs/images/wiring-level-shifter.de.svg)
 
 > **Achtung:** Das CC1101 arbeitet mit 3,3 V. Die Signale vom Nano müssen auf 3,3 V heruntergesetzt werden, sonst kann das Modul Schaden nehmen.
 
 ## Schnellstart
 
-1. Hardware aufbauen ([Verdrahtung](docs/hardware.md)).
+1. Hardware aufbauen ([Verdrahtung](docs/de/hardware.md)).
 2. Bibliothek **SmartRC-CC1101-Driver-Lib** installieren und die **angepasste RC-Switch-Bibliothek** aus [`firmware/libraries/RCSwitch`](firmware/libraries/RCSwitch/README.md) einbinden.
 3. Mit dem Sketch `rollo_nano_cc1101_sniffer` den Empfang prüfen, mit `rollo_nano_cc1101_empfaenger` die **ID deines Handsenders** auslesen.
 4. ID im Sketch `rollo_nano_cc1101_kombi` eintragen und auf den Nano laden.
-5. Gateway auf dem Raspberry Pi einrichten ([Gateway](docs/gateway.md)).
+5. Gateway auf dem Raspberry Pi einrichten ([Gateway](docs/de/gateway.md)).
 6. Testen:
 
    ```bash
@@ -46,7 +51,7 @@ Verdrahtung, Pinbelegung und Stromversorgung: [docs/hardware.md](docs/hardware.m
    mosquitto_sub -v -t 'rollo/#'
    ```
 
-Die ausführliche Anleitung steht in [docs/inbetriebnahme.md](docs/inbetriebnahme.md).
+Die ausführliche Anleitung steht in [docs/de/setup.md](docs/de/setup.md).
 
 ## Firmware
 
@@ -68,7 +73,7 @@ Die ausführliche Anleitung steht in [docs/inbetriebnahme.md](docs/inbetriebnahm
 | `rollo/<k>/remote` | aus | Befehl vom Handsender |
 | `rollo/status` | aus | `online` / `offline` |
 
-`<k>` ist der Kanal: 0 = alle Rollos, 1 und 2 = einzelne Rollos. Alle Topics und Beispiele: [docs/mqtt.md](docs/mqtt.md).
+`<k>` ist der Kanal: 0 = alle Rollos, 1 und 2 = einzelne Rollos. Alle Topics und Beispiele: [docs/de/mqtt.md](docs/de/mqtt.md).
 
 ## Repository
 
@@ -76,10 +81,12 @@ Die ausführliche Anleitung steht in [docs/inbetriebnahme.md](docs/inbetriebnahm
 firmware/     Arduino-Sketches (Nano + CC1101), angepasste RC-Switch-Bibliothek, Host-Tests
 gateway/      MQTT-Gateway für den Raspberry Pi (Python), systemd-Dienst, Konfigurationsvorlage, Tests
 iobroker/     ioBroker-Skript und Tests
-docs/         Dokumentation und Zeichnungen
+docs/         Dokumentation (de, en) und Zeichnungen
+i18n/         Übersetzungskataloge (de.json, en.json, ...)
+tools/        Übersetzungswerkzeug und Zeichnungsgenerator
 ```
 
-Dokumentation: [Hardware](docs/hardware.md) · [Funkprotokoll](docs/protokoll.md) · [MQTT](docs/mqtt.md) · [Gateway](docs/gateway.md) · [Inbetriebnahme](docs/inbetriebnahme.md) · [Fehlersuche](docs/fehlersuche.md) · [Entwicklung](docs/entwicklung.md)
+Dokumentation: [Hardware](docs/de/hardware.md) · [Funkprotokoll](docs/de/protocol.md) · [MQTT](docs/de/mqtt.md) · [Gateway](docs/de/gateway.md) · [Inbetriebnahme](docs/de/setup.md) · [Fehlersuche](docs/de/troubleshooting.md) · [Entwicklung](docs/de/development.md) · [Übersetzen](docs/de/TRANSLATING.md)
 
 ## Getestet mit
 
@@ -87,7 +94,7 @@ Dokumentation: [Hardware](docs/hardware.md) · [Funkprotokoll](docs/protokoll.md
 - Funk-Rohrmotoren von Rohrmotor24 mit dem zugehörigen Handsender, zwei Rollos (Kanal 1 und 2, Kanal 0 = beide)
 - Raspberry Pi mit systemd und ioBroker (MQTT-Adapter)
 
-Nicht mit echter Hardware getestet: die Home-Assistant-Discovery (nur gegen Mosquitto), die Befehle `uphold` und `downhold` sowie das Anlernen (`learn`). Andere Handsender oder Motoren können ein abweichendes Protokoll verwenden.
+Nicht mit echter Hardware getestet: die Home-Assistant-Discovery (nur gegen Mosquitto) und das Anlernen (`learn`). Andere Handsender oder Motoren können ein abweichendes Protokoll verwenden.
 
 ## Hinweise
 
@@ -103,9 +110,10 @@ Nicht mit echter Hardware getestet: die Home-Assistant-Discovery (nur gegen Mosq
 sh gateway/tests/run_all.sh          # Gateway, mit Mosquitto und simuliertem Nano
 node iobroker/tests/test.js          # ioBroker-Skript
 make -C firmware/tests/host          # RC-Switch-Anpassung und Sendelogik
+python3 tools/i18n.py check          # Übersetzungen, erzeugte Dateien, Links
 ```
 
-Details: [docs/entwicklung.md](docs/entwicklung.md).
+Details: [docs/de/development.md](docs/de/development.md).
 
 ## Lizenz
 
@@ -116,9 +124,3 @@ Details: [docs/entwicklung.md](docs/entwicklung.md).
 - [rc-switch](https://github.com/sui77/rc-switch) von sui77 und Mitwirkenden
 - [SmartRC-CC1101-Driver-Lib](https://github.com/LSatan/SmartRC-CC1101-Driver-Lib) von LSatan (wird als Abhängigkeit installiert)
 - Den Anstoß gab die Beschreibung eines Raspberry-Pi-Programms für diese Motoren in einem Forenbeitrag. Das Protokoll wurde danach am eigenen Handsender aufgezeichnet und weicht in den Zeiten von jener Beschreibung ab.
-
----
-
-## English summary
-
-Control 433.92 MHz tubular shutter motors via MQTT. An Arduino Nano with a CC1101 radio module talks the remote control's protocol (28-bit ID, 4-bit channel, 8-bit command, OOK). A Raspberry Pi gateway (Python) bridges the Nano (USB serial) to an MQTT broker. Features: up/stop/down, target position in percent (calculated from the runtime, the gateway decides on up/down and sends stop), capturing the handheld remote and publishing its commands, channel group (0 = all), ioBroker script and Home Assistant discovery. The documentation is in German. Wiring diagrams, protocol description and hardware-free tests are included. **Note:** the CC1101 is a 3.3 V device, use a level shifter or voltage dividers for the Nano's 5 V signals.
