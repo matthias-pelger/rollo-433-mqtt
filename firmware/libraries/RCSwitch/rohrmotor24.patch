@@ -1,0 +1,148 @@
+--- a/RCSwitch.h	2026-12-09 20:01:32.525734820 +0000
++++ b/RCSwitch.h	2026-12-09 20:01:32.527700305 +0000
+@@ -57,8 +57,9 @@
+ #endif
+ 
+ // Number of maximum high/Low changes per packet.
+-// We can handle up to (unsigned long) => 32 bit * 2 H/L changes per bit + 2 for sync
+-#define RCSWITCH_MAX_CHANGES 67
++// ORIGINAL: 67 (32 bit * 2 H/L changes per bit + 2 for sync)
++// ANGEPASST (Rohrmotor24, 40 Bit): 40 * 2 + 2 = 82 -> 100 mit Reserve
++#define RCSWITCH_MAX_CHANGES 100
+ 
+ class RCSwitch {
+ 
+@@ -87,7 +88,7 @@
+     bool available();
+     void resetAvailable();
+ 
+-    unsigned long getReceivedValue();
++    uint64_t getReceivedValue();            // ANGEPASST: 64 Bit statt 32 Bit
+     unsigned int getReceivedBitlength();
+     unsigned int getReceivedDelay();
+     unsigned int getReceivedProtocol();
+@@ -167,7 +168,7 @@
+ 
+     #if not defined( RCSwitchDisableReceiving )
+     static int nReceiveTolerance;
+-    volatile static unsigned long nReceivedValue;
++    volatile static uint64_t nReceivedValue; // ANGEPASST: 64 Bit statt 32 Bit
+     volatile static unsigned int nReceivedBitlength;
+     volatile static unsigned int nReceivedDelay;
+     volatile static unsigned int nReceivedProtocol;
+--- a/RCSwitch.cpp	2026-12-09 20:01:32.525860219 +0000
++++ b/RCSwitch.cpp	2026-12-09 20:01:32.528167637 +0000
+@@ -90,7 +90,12 @@
+   { 200, { 130, 7 }, {  16, 7 }, { 16,  3 }, true},      // protocol 9 Conrad RS-200 TX
+   { 365, { 18,  1 }, {  3,  1 }, {  1,  3 }, true },     // protocol 10 (1ByOne Doorbell)
+   { 270, { 36,  1 }, {  1,  2 }, {  2,  1 }, true },     // protocol 11 (HT12E)
+-  { 320, { 36,  1 }, {  1,  2 }, {  2,  1 }, true }      // protocol 12 (SM5212)
++  { 320, { 36,  1 }, {  1,  2 }, {  2,  1 }, true },     // protocol 12 (SM5212)
++  // ANGEPASST: protocol 13 = Rohrmotor24, 40 Bit, 433.92 MHz (nur zum EMPFANGEN).
++  // Pulslaenge 50 us: Init 5000/1500 us, Bit 0 = 300/590 us, Bit 1 = 650/250 us.
++  // 'true' (invertedSignal) bewirkt hier nur, dass die Daten ab timings[2] beginnen
++  // (timings[0] = Init-HIGH, timings[1] = Init-LOW).
++  { 50,  { 100, 30 }, {  6, 12 }, { 13,  5 }, true }     // protocol 13 (Rohrmotor24)
+ };
+ 
+ enum {
+@@ -98,12 +103,15 @@
+ };
+ 
+ #if not defined( RCSwitchDisableReceiving )
+-volatile unsigned long RCSwitch::nReceivedValue = 0;
++volatile uint64_t RCSwitch::nReceivedValue = 0;
+ volatile unsigned int RCSwitch::nReceivedBitlength = 0;
+ volatile unsigned int RCSwitch::nReceivedDelay = 0;
+ volatile unsigned int RCSwitch::nReceivedProtocol = 0;
+ int RCSwitch::nReceiveTolerance = 60;
+-const unsigned int VAR_ISR_ATTR RCSwitch::nSeparationLimit = 4300;
++// ANGEPASST (Rohrmotor24): Die Fernbedienung sendet pro Frame Init-HIGH (ca. 5,2 ms), Init-LOW (ca. 1,6 ms),
++// 40 Bit und danach eine Pause von ca. 11 ms (LOW). Als Trennstelle darf nur die Pause gelten,
++// nicht schon der Init-Impuls -> Grenze von 4300 auf 8000 us angehoben.
++const unsigned int VAR_ISR_ATTR RCSwitch::nSeparationLimit = 8000;
+ // separationLimit: minimum microseconds between received codes, closer codes are ignored.
+ // according to discussion on issue #14 it might be more suitable to set the separation
+ // limit to the same time as the 'low' part of the sync signal for the current protocol.
+@@ -581,7 +589,7 @@
+   RCSwitch::nReceivedValue = 0;
+ }
+ 
+-unsigned long RCSwitch::getReceivedValue() {
++uint64_t RCSwitch::getReceivedValue() {
+   return RCSwitch::nReceivedValue;
+ }
+ 
+@@ -610,6 +618,40 @@
+  *
+  */
+ bool RECEIVE_ATTR RCSwitch::receiveProtocol(const int p, unsigned int changeCount) {
++    // ANGEPASST: Protokoll 13 (Rohrmotor24) hat eine eigene Auswertung.
++    // Aufbau der aufgezeichneten Dauern (in us):
++    //   timings[0]  = Pause vor dem Frame (ca. 11 ms, LOW)
++    //   timings[1]  = Init HIGH (ca. 5200)      timings[2] = Init LOW (ca. 1650)
++    //   timings[3]  = Bit 1 HIGH, timings[4] = Bit 1 LOW, ... Bit k: HIGH = 2k+1, LOW = 2k+2
++    //   timings[81] = Bit 40 HIGH (dessen LOW ist die folgende Pause, nicht mehr aufgezeichnet)
++    // Bit 0: HIGH ca. 330 / LOW ca. 765     Bit 1: HIGH ca. 690 / LOW ca. 400
++    if (p == 13) {
++        if (changeCount != 82) return false;
++        if (RCSwitch::timings[1] < 3500 || RCSwitch::timings[1] > 7000) return false;
++        if (RCSwitch::timings[2] < 1000 || RCSwitch::timings[2] > 2500) return false;
++        uint64_t c = 0;
++        for (unsigned int i = 3; i < 82; i += 2) {
++            c <<= 1;
++            const unsigned int h = RCSwitch::timings[i];
++            if (h >= 150 && h < 500) {
++                // 0
++            } else if (h >= 500 && h <= 1000) {
++                c |= 1;
++            } else {
++                return false;
++            }
++            if (i < 81) {
++                const unsigned int l = RCSwitch::timings[i + 1];
++                if (l < 150 || l > 1300) return false;
++            }
++        }
++        RCSwitch::nReceivedValue = c;
++        RCSwitch::nReceivedBitlength = 40;
++        RCSwitch::nReceivedDelay = 0;
++        RCSwitch::nReceivedProtocol = 13;
++        return true;
++    }
++
+ #if defined(ESP8266) || defined(ESP32)
+     const Protocol &pro = proto[p-1];
+ #else
+@@ -617,7 +659,7 @@
+     memcpy_P(&pro, &proto[p-1], sizeof(Protocol));
+ #endif
+ 
+-    unsigned long code = 0;
++    uint64_t code = 0;   // ANGEPASST: 64 Bit
+     //Assuming the longer pulse length is the pulse captured in timings[0]
+     const unsigned int syncLengthInPulses =  ((pro.syncFactor.low) > (pro.syncFactor.high)) ? (pro.syncFactor.low) : (pro.syncFactor.high);
+     const unsigned int delay = RCSwitch::timings[0] / syncLengthInPulses;
+@@ -680,7 +722,9 @@
+   if (duration > RCSwitch::nSeparationLimit) {
+     // A long stretch without signal level change occurred. This could
+     // be the gap between two transmission.
+-    if ((repeatCount==0) || (diff(duration, RCSwitch::timings[0]) < 200)) {
++    // ANGEPASST: Die Pause zwischen den Frames schwankt um einige hundert us (10,8 ... 11,3 ms),
++    // Toleranz deshalb von 200 auf 1500 us erhoeht.
++    if ((repeatCount==0) || (diff(duration, RCSwitch::timings[0]) < 1500)) {
+       // This long signal is close in length to the long signal which
+       // started the previously recorded timings; this suggests that
+       // it may indeed by a a gap between two transmissions (we assume
+@@ -688,7 +732,10 @@
+       // with roughly the same gap between them).
+       repeatCount++;
+       if (repeatCount == 2) {
+-        for(unsigned int i = 1; i <= numProto; i++) {
++        // ANGEPASST: nur Protokoll 13 (Rohrmotor24) auswerten. Mit grosser Empfangs-
++        // toleranz wuerden sonst andere Protokolle (z.B. 6) zuerst "passen" und die
++        // Bits ggf. vertauschen; ausserdem spart das Rechenzeit in der ISR.
++        for(unsigned int i = numProto; i <= numProto; i++) {
+           if (receiveProtocol(i, changeCount)) {
+             // receive succeeded for protocol i
+             break;

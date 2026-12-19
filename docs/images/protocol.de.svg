@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-labelledby="t d">
+<title id="t">Funkprotokoll</title>
+<desc id="d">Aufbau eines Frames: Init-Impuls, 40 Bit (28 Bit ID, 4 Bit Kanal, 8 Bit Befehl) und eine Pause von etwa 11 Millisekunden. Ein Bit 0 ist etwa 330 Mikrosekunden HIGH und 765 LOW, ein Bit 1 etwa 690 HIGH und 400 LOW.</desc>
+<defs>
+<marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#378ADD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="900" height="470" fill="#FFFFFF"/>
+<text x="450.0" y="26" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold" fill="#2C2C2A">Funkprotokoll (433,92 MHz, OOK)</text>
+<text x="450.0" y="46" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5F5E5A">Zeiten gemessen an einem Handsender; Pulsformen nicht maßstabsgetreu</text>
+<path d="M40 150 H60 V100 H120" fill="none" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M126 106 L132 94" fill="none" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M134 106 L140 94" fill="none" stroke="#2C2C2A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M146 100 H175 V150 H310" fill="none" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="120" y="78" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2C2C2A">HIGH ≈ 5200 µs</text>
+<text x="245" y="172" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2C2C2A">LOW ≈ 1650 µs</text>
+<text x="175" y="200" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Init-Impuls</text>
+<path d="M340 150 H355 V100 H410 V150 H538" fill="none" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="382" y="78" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2C2C2A">HIGH ≈ 330 µs</text>
+<text x="474" y="172" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2C2C2A">LOW ≈ 765 µs</text>
+<text x="430" y="200" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Bit 0</text>
+<path d="M600 150 H615 V100 H730 V150 H797" fill="none" stroke="#2C2C2A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="672" y="78" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2C2C2A">HIGH ≈ 690 µs</text>
+<text x="748" y="172" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#2C2C2A">LOW ≈ 400 µs</text>
+<text x="705" y="200" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Bit 1</text>
+<line x1="30" y1="222" x2="870" y2="222" stroke="#D3D1C7" stroke-width="0.8" fill="none"/>
+<text x="450.0" y="244" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C2C2A">Ein Frame (der Sender wiederholt ihn je Befehl 5-mal)</text>
+<rect x="25.0" y="268" width="90.0" height="54" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<text x="70.0" y="288" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Init</text>
+<text x="70.0" y="307" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5F5E5A">5,2 + 1,65 ms</text>
+<rect x="115.0" y="268" width="460.0" height="54" fill="#E6F1FB" stroke="#378ADD" stroke-width="1"/>
+<text x="345.0" y="288" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0C447C">ID (28 Bit)</text>
+<text x="345.0" y="307" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#185FA5">Bit 39 … 12</text>
+<rect x="575.0" y="268" width="65.7" height="54" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+<text x="607.8571428571429" y="288" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#633806">Kanal</text>
+<text x="607.8571428571429" y="307" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#854F0B">Bit 11 … 8</text>
+<rect x="640.7" y="268" width="131.4" height="54" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/>
+<text x="706.4285714285713" y="288" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#712B13">Befehl (8 Bit)</text>
+<text x="706.4285714285713" y="307" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#993C1D">Bit 7 … 0</text>
+<rect x="772.1" y="268" width="100.0" height="54" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>
+<text x="822.1428571428571" y="288" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2C2C2A">Pause</text>
+<text x="822.1428571428571" y="307" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5F5E5A">≈ 11 ms LOW</text>
+<text x="345" y="340" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#5F5E5A">28 Bit: Kennung des Handsenders (fest, je Gerät verschieden)</text>
+<text x="607.8571428571429" y="340" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#5F5E5A">0 = alle</text>
+<text x="607.8571428571429" y="356" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#5F5E5A">1, 2 = einzeln</text>
+<line x1="30" y1="392" x2="870" y2="392" stroke="#D3D1C7" stroke-width="0.8" fill="none"/>
+<text x="450.0" y="414" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#2C2C2A">Befehle:  0x11 = hoch   ·   0x55 = stop   ·   0x33 = runter</text>
+<text x="450.0" y="438" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#5F5E5A">Nach hoch/runter sendet der Handsender automatisch zusätzlich 0x1E bzw. 0x3C (Folgecode, kein Tastendruck).</text>
+<text x="450.0" y="456" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#5F5E5A">Der Empfang prüft Init-Impuls und Bitlängen; ein Bit ist 1, wenn der HIGH-Teil länger als 500 µs ist.</text>
+</svg>

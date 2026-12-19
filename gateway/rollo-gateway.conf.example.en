@@ -1,0 +1,62 @@
+# Example configuration for the Rollo MQTT gateway (template: copy to /etc/rollo-gateway.conf).
+# Read by the systemd service via EnvironmentFile (see rollo-mqtt-gateway.service).
+# For a manual test:  python3 rollo_mqtt_gateway.py --config /etc/rollo-gateway.conf
+#
+# Installation:
+#   sudo cp rollo-gateway.conf.example.en /etc/rollo-gateway.conf
+#   sudo chmod 600 /etc/rollo-gateway.conf        # contains the MQTT password
+#
+# Format: KEY=VALUE, one setting per line. Comments only on their own lines
+# (with #), NOT after a value. Values containing spaces may be put in "...".
+# Lines starting with # are not active; the default value in parentheses then applies.
+
+# --- Program ---------------------------------------------------------------
+# Path to the script (started by the systemd service)
+ROLLO_SCRIPT=/home/pi/rollo_mqtt_gateway.py
+
+# --- Nano / serial port ----------------------------------------------------
+# Better a fixed name from "ls /dev/serial/by-id/" than /dev/ttyUSB0
+ROLLO_SERIAL_PORT=/dev/ttyUSB0
+#ROLLO_BAUD=115200
+#ROLLO_STARTUP_DELAY=2.5
+#ROLLO_REPLY_TIMEOUT=4.0
+
+# --- MQTT broker -----------------------------------------------------------
+MQTT_HOST=192.168.1.10
+#MQTT_PORT=1883
+#MQTT_USER=rollo
+#MQTT_PASSWORD=secret
+#MQTT_CLIENT_ID=rollo-gateway
+#ROLLO_BASE_TOPIC=rollo
+
+# --- Language --------------------------------------------------------------
+# Language of messages, logs and default names: de, en, ... (see docs/en/TRANSLATING.md)
+ROLLO_LANGUAGE=en
+
+# --- Handheld remote and channels ------------------------------------------
+# ID of your own remote; signals of other IDs only land on <base>/foreign
+ROLLO_REMOTE_ID=1234567
+# Channels for Home Assistant as NR=NAME, separated by ; (channel 0 = all shutters).
+# An empty name takes the default name of the language (e.g. "Rollo 1" / "Shutter 1").
+#ROLLO_CHANNELS="0=;1=;2="
+# Single channels that receive channel 0 and whose position is calculated (empty = off)
+#ROLLO_GROUP_CHANNELS=1,2
+# Home Assistant autodiscovery (true/false)
+#ROLLO_HA_DISCOVERY=true
+
+# --- Position calculation --------------------------------------------------
+# Runtimes in seconds, measure with a stopwatch: common (28) or per channel (1=28,2=31)
+# up = from fully closed to fully open (0 % -> 100 %), down = from fully open to fully closed
+ROLLO_RUNTIME_UP=1=30,2=30
+ROLLO_RUNTIME_DOWN=1=28,2=28
+# Send the stop command this many seconds earlier. If the shutter goes too far on target positions: increase;
+# if it stops too early: decrease (negative values are possible)
+#ROLLO_STOP_LEAD=0.03
+# Minimum interval of position reports during a run (seconds)
+#ROLLO_POSITION_INTERVAL=1.0
+# Target counts as reached within this percentage
+#ROLLO_POSITION_TOLERANCE=1.0
+
+# --- Miscellaneous ---------------------------------------------------------
+# Log all lines from the Nano to the journal (true/false)
+#ROLLO_VERBOSE=false

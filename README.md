@@ -6,7 +6,7 @@
 
 **Funk-Rohrmotoren (433,92 MHz) per MQTT steuern: mit Positionsberechnung, Zielposition in Prozent und Erfassung des Handsenders.**
 
-[![Tests](https://github.com/DEIN-NAME/rollo-433-mqtt/actions/workflows/tests.yml/badge.svg)](https://github.com/DEIN-NAME/rollo-433-mqtt/actions/workflows/tests.yml)
+[![Tests](https://github.com/matthias-pelger/rollo-433-mqtt/actions/workflows/tests.yml/badge.svg)](https://github.com/matthias-pelger/rollo-433-mqtt/actions/workflows/tests.yml)
 
 Ein Arduino Nano mit CC1101-Funkmodul spricht das Funkprotokoll eines vorhandenen Handsenders. Ein Gateway auf dem Raspberry Pi verbindet ihn per USB mit dem MQTT-Broker. So lassen sich die Rollläden aus ioBroker, Home Assistant oder jeder anderen MQTT-Software steuern, und Tastendrücke am Handsender werden ebenfalls erfasst.
 

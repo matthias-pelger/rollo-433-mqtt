@@ -6,7 +6,7 @@
 
 **Control 433.92 MHz tubular shutter motors via MQTT: with position calculation, target position in percent and capture of the handheld remote.**
 
-[![Tests](https://github.com/YOUR-NAME/rollo-433-mqtt/actions/workflows/tests.yml/badge.svg)](https://github.com/YOUR-NAME/rollo-433-mqtt/actions/workflows/tests.yml)
+[![Tests](https://github.com/matthias-pelger/rollo-433-mqtt/actions/workflows/tests.yml/badge.svg)](https://github.com/matthias-pelger/rollo-433-mqtt/actions/workflows/tests.yml)
 
 An Arduino Nano with a CC1101 radio module speaks the radio protocol of an existing handheld remote. A gateway on the Raspberry Pi connects it via USB to the MQTT broker. This lets you control the shutters from ioBroker, Home Assistant or any other MQTT software, and key presses on the handheld remote are captured as well.
 
